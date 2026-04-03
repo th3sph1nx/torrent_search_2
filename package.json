@@ -1,0 +1,7 @@
+{
+  "name": "my-torrent-search",
+  "version": "1.0.0",
+  "dependencies": {
+    "torrent-search-api": "^2.1.4"
+  }
+}

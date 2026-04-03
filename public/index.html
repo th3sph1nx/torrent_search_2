@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <input type="text" id="term" placeholder="Search for a torrent...">
+  <button onclick="runSearch()">Search</button>
+  <div id="results"></div>
+
+  <script>
+    async function runSearch() {
+      const q = document.getElementById('term').value;
+      const resDiv = document.getElementById('results');
+      resDiv.innerHTML = "Searching...";
+
+      const response = await fetch(`/api/search?q=${q}`);
+      const data = await response.json();
+
+      resDiv.innerHTML = data.map(t => `
+        <div style="border-bottom: 1px solid #ccc; padding: 10px;">
+          <strong>${t.title}</strong><br>
+          Size: ${t.size} | Seeders: ${t.seeds} <br>
+          <a href="${t.desc}">View Details</a>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
